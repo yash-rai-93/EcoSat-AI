@@ -1,6 +1,6 @@
 # Run of Oct 12 2026 (code 74e5ea6, labels v11): what to update after it
 
-The run's `results.zip` (also in My Drive / bluecarbon-ai-results) contains everything below. Install only on a
+The run's `results.zip` (also in My Drive / ecosat-ai-results) contains everything below. Install only on a
 PUBLISH verdict in `compare.txt`.
 
 | New in this run | Where it shows up in results | Website update after ingest |

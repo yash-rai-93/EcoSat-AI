@@ -1,10 +1,10 @@
-# BlueCarbon-AI: the full story
+# EcoSat-AI: the full story
 
 This is the project's internal history: where it started, every training run in Google Colab, what each one
 taught us, and every major change, in order. It is not linked from the website or the main README. Keep it up to
 date after every run (see "How to keep this file going" at the end).
 
-Owner: Yanick Sanchez. Built with Claude (AI-assisted development) from September 29, 2026.
+Current maintainer: Yash (@yash-rai-93). AI-assisted development with Claude began on September 29, 2026.
 
 ---
 

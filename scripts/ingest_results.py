@@ -25,7 +25,7 @@ from bluecarbon.schema import CLASS_KEYS, CLASSES
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_INFO = {
-    "name": "BlueCarbon-AI v2",
+    "name": "EcoSat-AI v2",
     "pilot": False,
     "evaluation": "non-overlapping 5 km spatial blocks plus five estuaries never used in training "
                   "(Mission Bay, Plum Island, Moreton Bay, Shoalwater Bay, Tampa Bay)",
@@ -204,7 +204,7 @@ def readme(card: dict, sites: list[str]) -> None:
         "1.0 is a perfect match. Overall pixel accuracy "
         f"({t['overall_accuracy']:.0%}) is not the headline metric, because it is dominated by open water.",
         "",
-        "![Held-out sites: satellite image (top) and BlueCarbon-AI habitat map (bottom)](docs/img/hero.png)",
+        "![Held-out sites: satellite image (top) and EcoSat-AI habitat map (bottom)](docs/img/hero.png)",
         "",
         f"The live app includes {len(sites)} mapped sites, including a 2018 → 2024 change analysis of Mission Bay.",
         "<!-- results:end -->",
@@ -217,7 +217,7 @@ def readme(card: dict, sites: list[str]) -> None:
     else:
         s = s.replace("## How it works", block + "\n\n## How it works", 1)
     if (ROOT / "docs/img/hero.png").exists():
-        s = s.replace("![Mission Bay: satellite image, false-color infrared, and the BlueCarbon-AI habitat map]"
+        s = s.replace("![Mission Bay: satellite image, false-color infrared, and the EcoSat-AI habitat map]"
                       "(docs/img/mission_bay_hero.png)\n\n", "")
     p.write_text(s)
     print("README results updated")

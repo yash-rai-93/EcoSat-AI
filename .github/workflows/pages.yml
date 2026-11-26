@@ -22,6 +22,8 @@ jobs:
           python-version: "3.11"
       - run: pip install numpy pillow pyyaml pydantic reportlab markdown
       - run: python scripts/build_site.py
+        env:
+          STREAMLIT_APP_URL: ${{ vars.STREAMLIT_APP_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

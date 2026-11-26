@@ -1,4 +1,4 @@
-"""BlueCarbon-AI: coastal blue carbon mapping from Sentinel-2.
+"""EcoSat-AI: coastal blue carbon mapping from Sentinel-2.
 
 Runs with zero credentials on the bundled demo sites. With Earth Engine credentials in
 Streamlit secrets (GEE_SERVICE_ACCOUNT), the Analyze tab maps any coastline on demand.
@@ -54,7 +54,7 @@ from bluecarbon.schema import BLUE_CARBON_KEYS, CLASSES  # noqa: E402
 _CURRENT = ROOT / "models" / "current.txt"
 DEFAULT_MODEL = ROOT / "models" / (_CURRENT.read_text().strip() if _CURRENT.exists()
                                    else "pilot_spectral_mission_bay_2018.json")
-SITE = "https://yanicksanchez14-creator.github.io/bluecarbon-ai/"
+SITE = "https://yash-rai-93.github.io/EcoSat-AI/"
 MAX_AREA_KM2 = 60
 ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
 ESRI_ATTR = "Imagery © Esri, Maxar, Earthstar Geographics"
@@ -62,7 +62,7 @@ ESRI_ATTR = "Imagery © Esri, Maxar, Earthstar Geographics"
 CFG = load_config(ROOT / "configs" / "default.yaml")
 CLS = {c.key: c for c in CLASSES}
 
-st.set_page_config(page_title="BlueCarbon-AI", page_icon=str(ROOT / "app" / "assets" / "blank.png"), layout="wide",
+st.set_page_config(page_title="EcoSat-AI", page_icon=str(ROOT / "app" / "assets" / "blank.png"), layout="wide",
                    initial_sidebar_state="collapsed")
 
 # ----------------------------------------------------------------------------- design system
@@ -577,7 +577,7 @@ def summary_html(meta: dict, report: dict) -> str:
         pts.append(("How much to trust it", conf + "."))
     if model.get("pilot"):
         pts.append(("What's next", "This map comes from the pilot model, trained on hand-labelled data from this bay. "
-                                  "The full BlueCarbon-AI model trains on 39 coastal sites on six continents so it "
+                                  "The full EcoSat-AI model trains on 39 coastal sites on six continents so it "
                                   "works on coastlines it has never seen, including mangrove forests."))
     if a.get("freshwater", 0) >= 0.05:
         pts.insert(2 if len(pts) >= 2 else len(pts), ("Freshwater wetland",
@@ -665,35 +665,30 @@ EMBED = st.query_params.get("view") == "analyze"  # the website embeds only the 
 
 
 
-SITE_LIVE = "October 10, 2026"
 VIEW = st.query_params.get("view")
 if not EMBED and VIEW != "tool":
-    # Landing page for old links (this Streamlit address was the project's home before the website launched).
     st.markdown(
-        f'<div class="bc-top"><div class="bc-brand"><div class="bc-word">BlueCarbon<span>-AI</span></div></div></div>'
+        '<div class="bc-top"><div class="bc-brand"><div class="bc-word">EcoSat<span>-AI</span></div></div></div>'
         '<div style="max-width:760px;margin:6vh auto 0;color:#0d1f29">'
-        '<p style="font-family:var(--mono, monospace);font-size:.8rem;letter-spacing:.06em;color:#3f5f50;margin:0 0 10px">'
-        f'NOTICE · UPDATED {SITE_LIVE.upper()}</p>'
         '<h1 style="font-family:var(--serif);font-weight:400;font-size:2.8rem;line-height:1.1;margin:0 0 18px">'
-        'BlueCarbon-AI has moved to a new website</h1>'
-        '<p style="font-size:1.08rem;line-height:1.6;margin:0 0 14px">If you were given this link, thank you for visiting. '
-        f'On {SITE_LIVE}, BlueCarbon-AI moved from this page to its own website.</p>'
-        '<p style="font-size:1.02rem;line-height:1.6;margin:0 0 6px">This page was the early prototype. The project '
-        'outgrew it, so it now has a dedicated website built to hold everything as it grows.</p>'
+        'EcoSat-AI coastal habitat maps</h1>'
+        '<p style="font-size:1.08rem;line-height:1.6;margin:0 0 14px">'
+        'Visit the project website for site maps, model results, and the analysis tool.</p>'
         '</div>',
         unsafe_allow_html=True)
     _, mid, _ = st.columns([1, 1.4, 1])
     with mid:
-        st.link_button("Visit the BlueCarbon-AI website", SITE, type="primary", use_container_width=True)
+        st.link_button("Visit the EcoSat-AI website", SITE, type="primary", use_container_width=True)
         st.markdown(
-            '<p style="font-size:.88rem;color:#4b5a61;margin-top:18px">Yanick Sanchez · '
-            '<a href="https://github.com/yanicksanchez14-creator/bluecarbon-ai" target="_blank" style="color:#3f5f50">'
+            '<p style="font-size:.88rem;color:#4b5a61;margin-top:18px">'
+            'Maintained by <a href="https://github.com/yash-rai-93">Yash</a> · '
+            '<a href="https://github.com/yash-rai-93/EcoSat-AI" target="_blank" style="color:#3f5f50">'
             f'Source code on GitHub</a> · Website: <a href="{SITE}" target="_blank" style="color:#3f5f50">{SITE}</a></p>',
             unsafe_allow_html=True)
     st.stop()
 if not EMBED:  # the live tool opened directly: a slim header pointing to the website
     st.markdown(
-        f'<div class="bc-top"><div class="bc-brand"><div class="bc-word">BlueCarbon<span>-AI</span></div></div>'
+        f'<div class="bc-top"><div class="bc-brand"><div class="bc-word">EcoSat<span>-AI</span></div></div>'
         f'<div class="bc-links"><a href="{SITE}" target="_blank">Website</a>'
         f'<a href="{SITE}explore.html" target="_blank">Site maps</a>'
         f'<a href="{SITE}methodology.html" target="_blank">Methodology</a></div></div>'
@@ -859,7 +854,7 @@ with tab_analyze:
 <div class="bc-card" style="max-width:820px;margin-top:.6rem">
   <h3 style="margin:0 0 .4rem">Map any coastline in about a minute</h3>
   <p style="color:var(--ink-2);line-height:1.6;margin:0 0 .9rem">Draw a box anywhere on Earth, pick a season, and
-  BlueCarbon-AI pulls a fresh cloud-free Sentinel-2 composite from Google Earth Engine, runs the model and returns a habitat
+  EcoSat-AI pulls a fresh cloud-free Sentinel-2 composite from Google Earth Engine, runs the model and returns a habitat
   map, carbon report and downloadable GeoTIFF.</p>
   <div class="bc-note">This deployment hasn't been connected to Earth Engine yet, so the live pipeline is switched off.
   The mapped sites on the website work without it. The same analysis runs locally with

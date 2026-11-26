@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import yaml
@@ -97,7 +98,7 @@ class CarbonCfg(BaseModel):
 
 
 class Config(BaseModel):
-    project: str = "bluecarbon-ai"
+    project: str | None = Field(default_factory=lambda: os.getenv("GEE_PROJECT") or None)
     workdir: str = "runs/default"
     imagery: ImageryCfg = ImageryCfg()
     labels: LabelsCfg = LabelsCfg()

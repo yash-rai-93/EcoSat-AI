@@ -9,7 +9,7 @@ description = "Map blue carbon ecosystems (mangrove, salt marsh, seagrass) from 
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Yanick Sanchez" }]
+maintainers = [{ name = "Yash", email = "yashrai4426@gmail.com" }]
 keywords = ["remote-sensing", "blue-carbon", "sentinel-2", "segmentation", "climate"]
 dependencies = [
   "numpy>=1.24",
@@ -34,6 +34,9 @@ kelp = ["xarray>=2023", "netCDF4>=1.6"]
 
 [project.scripts]
 bluecarbon = "bluecarbon.cli:app"
+
+[project.urls]
+Repository = "https://github.com/yash-rai-93/EcoSat-AI"
 
 [tool.setuptools.packages.find]
 where = ["src"]

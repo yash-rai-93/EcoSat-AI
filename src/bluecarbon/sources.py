@@ -16,7 +16,7 @@ NAMES = {"en": {"mangrove": "Mangrove", "saltmarsh": "Salt marsh", "seagrass": "
          "es": {"mangrove": "Manglar", "saltmarsh": "Marisma", "seagrass": "Pasto marino"}}
 T = {
     "en": dict(
-        area="Habitat areas ({h})", area_src="BlueCarbon-AI habitat map ({model}), corrected for the model's known errors and "
+        area="Habitat areas ({h})", area_src="EcoSat-AI habitat map ({model}), corrected for the model's known errors and "
                                   "capped at what its accuracy supports",
         soil="{h} soil carbon", soil_m="{n} soil cores from {s} studies within {r} km (Smithsonian Coastal Carbon "
                                        "Library), 5-95% range", soil_i="IPCC 2013 Wetlands Supplement, Tier 1 range",
@@ -31,7 +31,7 @@ T = {
         slr="Room to move inland (sea-level rise)", slr_src="NASADEM elevation and ESA WorldCover 2021 (not built up)",
     ),
     "es": dict(
-        area="Áreas de hábitat ({h})", area_src="Mapa de hábitats de BlueCarbon-AI ({model}), corregido por los errores conocidos "
+        area="Áreas de hábitat ({h})", area_src="Mapa de hábitats de EcoSat-AI ({model}), corregido por los errores conocidos "
                                      "del modelo y limitado a lo que su exactitud respalda",
         soil="Carbono del suelo, {h}", soil_m="{n} núcleos de suelo de {s} estudios a menos de {r} km (Smithsonian "
                                               "Coastal Carbon Library), rango 5-95%",

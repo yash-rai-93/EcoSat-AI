@@ -10,7 +10,7 @@ import yaml
 
 from .config import Config, load_config
 
-app = typer.Typer(add_completion=False, help="BlueCarbon-AI: map blue carbon ecosystems from Sentinel-2.")
+app = typer.Typer(add_completion=False, help="EcoSat-AI: map blue carbon ecosystems from Sentinel-2.")
 
 CfgOpt = typer.Option("configs/default.yaml", "--config", "-c", help="Pipeline config YAML")
 SitesOpt = typer.Option("configs/sites.yaml", "--sites", help="Sites YAML")

@@ -120,7 +120,7 @@ def _http(url: str, timeout: int = 120, tries: int = 4) -> bytes:
 
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-                      "Chrome/124.0 Safari/537.36 BlueCarbon-AI",
+                      "Chrome/124.0 Safari/537.36 EcoSat-AI",
         "Accept": "*/*"})
     for k in range(tries):
         try:
@@ -135,7 +135,7 @@ def _http(url: str, timeout: int = 120, tries: int = 4) -> bytes:
 
 
 MANUAL = ("Download it by hand: open https://portal.edirepository.org/nis/mapbrowse?scope=knb-lter-sbc&identifier=74 "
-          "-> Data Entities -> the .nc file, upload it to Google Drive as My Drive/bluecarbon-ai-cache/sites/_kelp/"
+          "-> Data Entities -> the .nc file, upload it to Google Drive as My Drive/ecosat-ai-cache/sites/_kelp/"
           "kelpwatch.nc (in Colab that is {dst}), and run the cell again.")
 
 

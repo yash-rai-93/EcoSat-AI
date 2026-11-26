@@ -28,7 +28,7 @@ import numpy as np
 
 from .schema import IGNORE_INDEX, KEY_TO_ID
 
-UA = {"User-Agent": "BlueCarbon-AI (https://github.com/yanicksanchez14-creator/bluecarbon-ai)"}
+UA = {"User-Agent": "EcoSat-AI (https://github.com/yash-rai-93/EcoSat-AI)"}
 
 
 def _ssl_context():

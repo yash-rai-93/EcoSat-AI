@@ -137,7 +137,7 @@ T = {
         sev={"ok": "OK", "caution": "Caution", "risk": "Risk"},
         sources="Sources", methods="Methods and limits",
         methods_text=[
-            "Habitats are mapped from free Sentinel-2 imagery with a deep-learning model (BlueCarbon-AI), "
+            "Habitats are mapped from free Sentinel-2 imagery with a deep-learning model (EcoSat-AI), "
             "trained on 39 coastal sites and scored on areas it never saw.",
             "Map accuracy on unseen areas for this habitat: F1 {f1}. Areas are corrected for the model's "
             "known errors; the range shown is a plain-language margin, not a statistical interval.",
@@ -194,7 +194,7 @@ T = {
         sources="Fuentes", methods="Métodos y límites",
         methods_text=[
             "Los hábitats se mapean con imágenes gratuitas de Sentinel-2 y un modelo de aprendizaje profundo "
-            "(BlueCarbon-AI), entrenado en 39 sitios costeros y evaluado en zonas que nunca vio.",
+            "(EcoSat-AI), entrenado en 39 sitios costeros y evaluado en zonas que nunca vio.",
             "Precisión del mapa en zonas no vistas para este hábitat: F1 {f1}. Las áreas se corrigen según los "
             "errores conocidos del modelo; el rango es un margen aproximado, no un intervalo estadístico.",
             "Carbono: carbono en suelo de núcleos medidos cuando existen (Smithsonian Coastal Carbon Library); "
@@ -463,7 +463,7 @@ def build_report(page: Path, out_path: Path | None = None, lang: str = "en", spe
     story.append(table([[Paragraph(t["disclaimer"], small)]], [7.0 * inch], header=False))
 
     kw = dict(pagesize=letter, leftMargin=0.75 * inch, rightMargin=0.75 * inch, topMargin=0.6 * inch,
-              bottomMargin=0.6 * inch, title=f"{t['title']}: {meta['title']}", author="BlueCarbon-AI")
+              bottomMargin=0.6 * inch, title=f"{t['title']}: {meta['title']}", author="EcoSat-AI")
     if out_path is None:
         buf = io.BytesIO()
         SimpleDocTemplate(buf, **kw).build(story)

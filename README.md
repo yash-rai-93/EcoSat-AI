@@ -1,15 +1,15 @@
-# BlueCarbon-AI
+# EcoSat-AI
 
 **Mapping the coastal ecosystems that store carbon (mangroves, salt marshes and seagrass meadows) from
 satellite imagery with machine learning, and estimating how much carbon they hold.**
 
-[**Website →**](https://yanicksanchez14-creator.github.io/bluecarbon-ai/) &nbsp; [**Live analysis tool →**](https://bluecarbon-ai.streamlit.app)
+[**Website →**](https://yash-rai-93.github.io/EcoSat-AI/) &nbsp; [**Live analysis tool →**](https://yash-rai-93.github.io/EcoSat-AI/analyze.html)
 
-[![CI](https://github.com/yanicksanchez14-creator/bluecarbon-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/yanicksanchez14-creator/bluecarbon-ai/actions/workflows/ci.yml)
+[![CI](https://github.com/yash-rai-93/EcoSat-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/yash-rai-93/EcoSat-AI/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%E2%80%933.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-![Held-out coastlines: Sentinel-2 imagery (top) and the BlueCarbon-AI habitat map (bottom)](docs/img/hero.png)
+![Held-out coastlines: Sentinel-2 imagery (top) and the EcoSat-AI habitat map (bottom)](docs/img/hero.png)
 
 ## The problem
 
@@ -19,7 +19,7 @@ conservation groups, governments and carbon-credit projects need to know **where
 they are, and how much carbon is at stake**. Mapping them by hand from imagery is slow and doesn't
 scale.
 
-## What BlueCarbon-AI does
+## What EcoSat-AI does
 
 1. **Pulls free satellite imagery.** It builds a cloud-free Sentinel-2 composite for any coastline and
    season through Google Earth Engine.
@@ -71,7 +71,7 @@ Scores are from areas the model **never saw during training**: held-out 5 km blo
 
 IoU (intersection over union) measures how well the predicted map overlaps the reference map, where 1.0 is a perfect match. Overall pixel accuracy (92%) is not the headline metric, because it is dominated by open water.
 
-![Held-out sites: satellite image (top) and BlueCarbon-AI habitat map (bottom)](docs/img/hero.png)
+![Held-out sites: satellite image (top) and EcoSat-AI habitat map (bottom)](docs/img/hero.png)
 
 The live app includes 78 mapped sites, including a 2018 → 2024 change analysis of Mission Bay.
 <!-- results:end -->
@@ -99,7 +99,7 @@ NumPy / SciPy · Streamlit · Folium / Leaflet · Pydantic · Typer · pytest ·
 ## Run it locally
 
 ```bash
-git clone https://github.com/yanicksanchez14-creator/bluecarbon-ai.git && cd bluecarbon-ai
+git clone https://github.com/yash-rai-93/EcoSat-AI.git && cd EcoSat-AI
 pip install -e ".[gee,app,dev]"
 
 streamlit run app/streamlit_app.py      # the web app, using the bundled demo sites
@@ -107,8 +107,13 @@ pytest -q                               # offline end-to-end tests
 ```
 
 The full pipeline (download, label, train, map) runs with `bluecarbon fetch`, `chips`, `train` and `scene`.
-It needs a Google Earth Engine project, and there's a ready-made GPU notebook in
-[`notebooks/train_colab.ipynb`](notebooks/train_colab.ipynb).
+For Earth Engine commands, set `GEE_PROJECT` to your registered Google Cloud project ID or set
+`project` in your YAML config. The GPU notebook [`notebooks/train_colab.ipynb`](notebooks/train_colab.ipynb)
+prompts for the project ID.
+
+To connect the GitHub Pages analysis page to a deployed Streamlit app, set the repository's
+`STREAMLIT_APP_URL` Actions variable to the app's base HTTPS URL, then run the website workflow.
+Use [`.streamlit/secrets.example.toml`](.streamlit/secrets.example.toml) to configure Earth Engine in Streamlit.
 
 ## Project structure
 
@@ -143,4 +148,4 @@ Sentinel-2 (ESA Copernicus) · Cloud Score+ (Google) · ESA WorldCover 2021 · G
 
 ---
 
-**Yanick Sanchez** · Independent project, 2025–2026 · [MIT License](LICENSE)
+Maintained by **[Yash (@yash-rai-93)](https://github.com/yash-rai-93)** · [MIT License](LICENSE)

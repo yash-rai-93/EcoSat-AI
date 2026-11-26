@@ -42,7 +42,7 @@ def _transport():
         return None
 
 
-def init(project: str, service_account_json: str | None = None) -> None:
+def init(project: str | None, service_account_json: str | None = None) -> None:
     """Initialize Earth Engine with user credentials or a service-account key (JSON text).
 
     Requests get a socket timeout: without one, a request the server never answers blocks forever
@@ -56,7 +56,7 @@ def init(project: str, service_account_json: str | None = None) -> None:
         info = json.loads(service_account_json)
         creds = ee.ServiceAccountCredentials(info["client_email"], key_data=service_account_json)
         project = project or info.get("project_id")
-    kw = {"project": project}
+    kw = {"project": project} if project else {}
     http = _transport()
     if http is not None:
         kw["http_transport"] = http

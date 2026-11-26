@@ -37,7 +37,7 @@
     // "now vs before" compares like with like: Kelpwatch against Kelpwatch when it has the year, else ours
     const now = latestKw != null ? latestKw : latest;
     return { kp, op, before, low, latestYear, latest, latestKw, ratio: before && now != null ? now / before : null,
-             ratioSrc: latestKw != null ? "Kelpwatch" : "BlueCarbon-AI" };
+             ratioSrc: latestKw != null ? "Kelpwatch" : "EcoSat-AI" };
   }
   function timeline(s) {
     const keys = new Map();
@@ -84,7 +84,7 @@
     overlay("ours", show.ours ? u.ours : null, u.oursBounds, 0.95);
     overlay("kw", show.kw || (show.ours && !u.ours && u.kw) ? u.kw : null, site.kw_bounds || site.bounds, 0.9);
     const v = at(site, y, q);
-    const src = u.ours && show.ours ? `BlueCarbon-AI canopy (${y < 2016 ? "Landsat, 30 m" : "Sentinel-2, 20 m"})` : (layers.kw ? "Kelpwatch canopy (yearly peak)" : "no canopy map for this quarter");
+    const src = u.ours && show.ours ? `EcoSat-AI canopy (${y < 2016 ? "Landsat, 30 m" : "Sentinel-2, 20 m"})` : (layers.kw ? "Kelpwatch canopy (yearly peak)" : "no canopy map for this quarter");
     const sensor = y >= 2016 ? "Sentinel-2" : y === 2012 ? "Landsat 7, with its scan-line gaps" : y >= 2013 ? "Landsat 8" : y >= 1999 ? "Landsat 5 and 7" : "Landsat 5";
     $("kstamp").innerHTML = `<b>${y}</b><span>Q${q} · ${MONTHS[q]}</span><small>${u.rgb && show.rgb ? `Summer ${y} picture (${sensor}) · ` : ""}${src}</small>`;
     $("kslider").value = idx;
@@ -125,7 +125,7 @@
         const col = a >= 0 ? `rgba(232,108,84,${(0.15 + 0.85 * a / 2).toFixed(2)})` : `rgba(90,160,230,${(0.15 + 0.85 * -a / 2).toFixed(2)})`;
         return `<rect x="${x.toFixed(1)}" y="0" width="${(X(tnum(r.year, r.quarter) + 0.25) - x + 0.4).toFixed(1)}" height="22" fill="${col}"/>`;
       }).join("")}</svg>` : ""}
-      <div class="kx-chart-legend"><span><i style="background:${OURS}"></i>BlueCarbon-AI, hectares of canopy${ls.length ? " (dashed: Landsat before 2016)" : ""}</span>${kwh.length ? `<span><i style="background:${KW}"></i>Kelpwatch</span>` : ""}${sst.length ? `<span><i style="background:linear-gradient(90deg,#5aa0e6,#e86c54)"></i>Sea temperature vs 1984–2013 normal (cool to warm)</span>` : ""}<span class="hint">Click the chart to jump to a quarter</span></div>`;
+      <div class="kx-chart-legend"><span><i style="background:${OURS}"></i>EcoSat-AI, hectares of canopy${ls.length ? " (dashed: Landsat before 2016)" : ""}</span>${kwh.length ? `<span><i style="background:${KW}"></i>Kelpwatch</span>` : ""}${sst.length ? `<span><i style="background:linear-gradient(90deg,#5aa0e6,#e86c54)"></i>Sea temperature vs 1984–2013 normal (cool to warm)</span>` : ""}<span class="hint">Click the chart to jump to a quarter</span></div>`;
     const svg = $("kchart").querySelector("svg");
     const pick = e => {
       const r = svg.getBoundingClientRect(), xv = ((e.clientX - r.left) / r.width) * W;
@@ -136,7 +136,7 @@
     svg.addEventListener("click", e => { stop(); idx = pick(e); render(); });
     svg.addEventListener("mousemove", e => {
       const [y, q] = T[pick(e)], v = at(site, y, q), tt = (site.sst || []).find(r => r.year === y && r.quarter === q);
-      $("kread").textContent = `${qlab(y, q)}: ${v.ours ? `BlueCarbon-AI ${BC.fmt(v.ours.canopy_ha)} ha` : ""}${v.ours && v.kw ? " · " : ""}${v.kw ? `Kelpwatch ${BC.fmt(v.kw.ha)} ha` : ""}${tt ? ` · sea ${tt.c.toFixed(1)}°C (${tt.anom >= 0 ? "+" : ""}${tt.anom.toFixed(1)})` : ""}` || qlab(y, q);
+      $("kread").textContent = `${qlab(y, q)}: ${v.ours ? `EcoSat-AI ${BC.fmt(v.ours.canopy_ha)} ha` : ""}${v.ours && v.kw ? " · " : ""}${v.kw ? `Kelpwatch ${BC.fmt(v.kw.ha)} ha` : ""}${tt ? ` · sea ${tt.c.toFixed(1)}°C (${tt.anom >= 0 ? "+" : ""}${tt.anom.toFixed(1)})` : ""}` || qlab(y, q);
     });
     svg.addEventListener("mouseleave", () => { $("kread").textContent = ""; });
   }
@@ -164,7 +164,7 @@
       <h1>${BC.esc(s.title)}</h1><p class="where">${BC.esc(s.region)}, ${BC.esc(s.species)}</p>
       <p class="kx-q">${qlab(y, q)}</p>
       <div class="kpis kx-kpis">
-        <div><b>${cur}</b><small>BlueCarbon-AI canopy${v.ours && v.ours.plus_minus_ha ? ` ±${BC.fmt(v.ours.plus_minus_ha)} ha` : ""}</small></div>
+        <div><b>${cur}</b><small>EcoSat-AI canopy${v.ours && v.ours.plus_minus_ha ? ` ±${BC.fmt(v.ours.plus_minus_ha)} ha` : ""}</small></div>
         <div><b>${kwv}</b><small>Kelpwatch canopy</small></div>
       </div>
       ${why ? `<p class="small-note">${why}</p>` : ""}
@@ -178,7 +178,7 @@
         ${st.before != null ? `<div><dt>Average yearly peak, 1984–2013</dt><dd>${BC.fmt(st.before)} ha</dd></div>` : ""}
         ${st.low ? `<div><dt>Lowest during the 2014–16 heatwave</dt><dd>${BC.fmt(st.low[1])} ha (${st.low[0]})</dd></div>` : ""}
         ${st.latestKw != null ? `<div><dt>Peak in ${st.latestYear}, Kelpwatch</dt><dd>${BC.fmt(st.latestKw)} ha</dd></div>` : ""}
-        ${st.latest != null ? `<div><dt>Peak in ${st.latestYear}, BlueCarbon-AI</dt><dd>${BC.fmt(st.latest)} ha</dd></div>` : ""}
+        ${st.latest != null ? `<div><dt>Peak in ${st.latestYear}, EcoSat-AI</dt><dd>${BC.fmt(st.latest)} ha</dd></div>` : ""}
         ${st.ratio != null ? `<div><dt>${st.latestYear} compared with before the heatwave (${st.ratioSrc})</dt><dd class="${st.ratio < 0.5 ? "bad" : st.ratio < 0.85 ? "mid" : "good"}">${pct(st.ratio)}</dd></div>` : ""}
       </dl>
       <div class="kx-actions">
@@ -257,7 +257,7 @@
   function story(sites) {
     const rows = sites.map(s => [s, stats(s)]);
     const has = rows.some(([, st]) => st.before != null);
-    $("kstory").innerHTML = `<table class="kstory-t"><thead><tr><th>Kelp bed</th>${has ? "<th>Average yearly peak, 1984–2013</th><th>Heatwave low</th>" : ""}${has ? "<th>Latest year, Kelpwatch</th>" : ""}<th>Latest year, BlueCarbon-AI</th>${has ? "<th>Now vs before</th>" : "<th>Peak since 2016</th>"}<th>Error on this bed</th><th>Trend</th></tr></thead><tbody>${rows.map(([s, st]) => {
+    $("kstory").innerHTML = `<table class="kstory-t"><thead><tr><th>Kelp bed</th>${has ? "<th>Average yearly peak, 1984–2013</th><th>Heatwave low</th>" : ""}${has ? "<th>Latest year, Kelpwatch</th>" : ""}<th>Latest year, EcoSat-AI</th>${has ? "<th>Now vs before</th>" : "<th>Peak since 2016</th>"}<th>Error on this bed</th><th>Trend</th></tr></thead><tbody>${rows.map(([s, st]) => {
       const peak = Object.entries(st.op).reduce((m, e) => (e[1] > (m ? m[1] : -1) ? e : m), null);
       return `<tr><td><button type="button" data-go="${s.name}">${BC.esc(s.title)}</button><small>${BC.esc(s.species)}</small></td>
         ${has ? `<td>${st.before != null ? `${BC.fmt(st.before)} ha` : "–"}</td><td>${st.low ? `${BC.fmt(st.low[1])} ha <small>${st.low[0]}</small>` : "–"}</td>` : ""}

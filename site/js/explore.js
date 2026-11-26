@@ -161,7 +161,7 @@
       if (b.dataset.id === site.id) b.scrollIntoView({ block: "nearest" });
     });
     if (location.hash.slice(1) !== site.id) history.replaceState(null, "", "#" + site.id);
-    document.title = `${site.title} | BlueCarbon-AI`;
+    document.title = `${site.title} | EcoSat-AI`;
   }
 
   function list(q = "") {

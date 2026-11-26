@@ -12,9 +12,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import sys
+from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -201,9 +204,21 @@ def _cores_used(pages: list[Path]) -> int:
 
 
 def build(out: Path, pdf: bool = True) -> dict:
+    streamlit_url = os.getenv("STREAMLIT_APP_URL", "").strip()
+    if streamlit_url:
+        parsed = urlsplit(streamlit_url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None:
+            raise ValueError("STREAMLIT_APP_URL must be an HTTPS URL without credentials")
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(ROOT / "site", out, ignore=shutil.ignore_patterns("partials"))
+    if streamlit_url:
+        analyze_page = out / "analyze.html"
+        content = analyze_page.read_text(encoding="utf-8")
+        analyze_page.write_text(
+            content.replace('data-tool-url=""', f'data-tool-url="{escape(streamlit_url)}"'),
+            encoding="utf-8",
+        )
     data = out / "data"
     data.mkdir(exist_ok=True)
     demo = ROOT / "demo_data"
@@ -245,7 +260,7 @@ def build(out: Path, pdf: bool = True) -> dict:
     test = model.get("test") or {}
     doc = {
         "summary": summary,
-        "model": {"name": model.get("name", "BlueCarbon-AI"), "arch": model.get("arch"), "encoder": model.get("encoder"),
+        "model": {"name": model.get("name", "EcoSat-AI"), "arch": model.get("arch"), "encoder": model.get("encoder"),
                   "iou": test.get("iou", {}), "f1": test.get("f1", {}), "miou": test.get("mIoU"),
                   "evaluation": model.get("evaluation", ""), "training_data": model.get("training_data", "")},
         "classes": [{"key": c.key, "name": c.name, "color": c.color, "blue_carbon": c.blue_carbon} for c in CLASSES],
@@ -453,7 +468,7 @@ def _accuracy(out: Path, doc: dict) -> None:
     # scores only where the comparison has none
     whole = {(x["site"], x["habitat"]): x["new"] for x in (r.get("compare") or {}).get("rows", [])}
     parts = ['<h2 id="model">This model</h2><table><tbody>',
-             f"<tr><th>Version</th><td>BlueCarbon-AI v2, code {h.escape(r.get('code_version', '?'))}, "
+             f"<tr><th>Version</th><td>EcoSat-AI v2, code {h.escape(r.get('code_version', '?'))}, "
              f"published {h.escape(r.get('installed', ''))}</td></tr>",
              "<tr><th>Architecture</th><td>" + _arch_text(r) + " on Sentinel-2 bands and indices, "
              "clear-water bands, elevation, tidal-wetland probability and Sentinel-1 radar</td></tr>",

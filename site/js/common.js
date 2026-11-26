@@ -1,4 +1,4 @@
-/* Shared helpers for the BlueCarbon-AI website. */
+/* Shared helpers for the EcoSat-AI website. */
 const BC = (() => {
   const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
   const ESRI_ATTR = "Imagery © Esri, Maxar, Earthstar Geographics";

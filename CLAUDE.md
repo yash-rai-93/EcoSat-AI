@@ -1,10 +1,9 @@
-# Project rules for BlueCarbon-AI
+# Project rules for EcoSat-AI
 
 ## No paid cloud services (owner's rule, Oct 9 2026)
 
-The Google Cloud project `bluecarbon-ai` may have a billing account attached (for the Earth Engine
-noncommercial Contributor tier). Earth Engine noncommercial use is free; every OTHER Google Cloud
-service would be billed. Therefore:
+Set `GEE_PROJECT` to the Google Cloud project registered for Earth Engine, or set the project ID
+in the pipeline YAML. The project uses Earth Engine only.
 
 - Code may call Earth Engine only (the `earthengine-api` package: computePixels, getInfo, etc.).
 - Never use or add: Cloud Storage (`google.cloud.storage`, `gs://`, `Export.*.toCloudStorage`),
@@ -16,9 +15,7 @@ service would be billed. Therefore:
 
 ## Product plan (owner approved, Oct 10 2026) - follow it, don't drop steps
 
-Full plan: Claude Doc "BlueCarbon-AI Product Plan (free tier)",
-https://claude.ai/code/artifact/28c6da6b-873b-458b-91be-2b4b2e8475ef (read it at the start of planning work).
-Order of work (status locked in Oct 12 2026; the Doc's "Status" table is the detailed version):
+The original order of work, recorded on Oct 12 2026:
 1. DONE: run 642934e published; kelp v1 published; area-correction cap; accuracy page + model card; kelp explorer.
 2. RUNNING: main run (95 sites, labels v11, L-band, Stumpf depth, seafloor-visible seagrass, 7 held-out
    estuaries) and the kelp run (11 beds Baja-Washington, giant/bull kelp zones, every bed scored leave-one-out,

@@ -1,7 +1,7 @@
-# BlueCarbon-AI v2 default configuration.
+# EcoSat-AI v2 default configuration.
 # Every stage (fetch -> labels -> chips -> train -> predict -> report) reads this file.
 
-project: bluecarbon-ai            # Google Earth Engine cloud project id
+# project: your-earth-engine-project-id  # Defaults to the GEE_PROJECT environment variable.
 workdir: runs/default             # all outputs go here
 
 imagery:

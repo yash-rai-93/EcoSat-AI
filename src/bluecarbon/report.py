@@ -63,7 +63,7 @@ def _fmt(x: float) -> str:
     return f"{x:,.0f}" if abs(x) >= 100 else f"{x:,.1f}"
 
 
-def to_markdown(rep: dict, title: str = "BlueCarbon-AI report") -> str:
+def to_markdown(rep: dict, title: str = "EcoSat-AI report") -> str:
     lines = [f"# {title}", "", "| Habitat | Area (ha) |", "|---|---:|"]
     for c in CLASSES:
         lines.append(f"| {c.name} | {_fmt(rep['areas_ha'][c.key])} |")
